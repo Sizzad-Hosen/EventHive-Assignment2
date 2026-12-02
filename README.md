@@ -17,7 +17,7 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Open `.env` and set the four required values. For NeonDB, copy the pooled PostgreSQL connection string from the Neon dashboard into `DATABASE_URL`; keep `sslmode=require` in the URL.
+Set the environment values in `.env`. For NeonDB, copy the pooled PostgreSQL connection string from the Neon dashboard into `DATABASE_URL` and retain the SSL settings in the URL.
 
 Start the development server to connect to PostgreSQL and initialize the schema.
 
@@ -33,10 +33,17 @@ The server starts listening after database initialization succeeds. Use `npm run
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `JWT_SECRET` | Secret used to sign and verify JWTs |
-| `JWT_EXPIRES_IN` | Token lifetime, for example `7d` |
+| `JWT_EXPIRES_IN` | Access token lifetime, for example `7d` |
 | `PORT` | HTTP server port, for example `5000` |
 
 Never commit `.env`. The tracked `.env.example` contains placeholders only.
+
+## Authentication
+
+- Send JSON to `POST /api/v1/auth/signup` with `name`, `email`, `password`, and optional `role`.
+- Send JSON to `POST /api/v1/auth/login` with `email` and `password`. Send the JWT from `data.token` as `Authorization: Bearer <token>` or `Authorization: <token>` on protected requests.
+
+Run `npm run test:auth` to check the authentication HTTP contract.
 
 ## Project structure
 
