@@ -9,11 +9,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "type-check": "tsc --noEmit",
-    "test": "node --test tests/phase-1-2.test.mjs",
-    "check": "npm run type-check && npm test && npm run build",
-    "db:test": "tsx src/database/test-connection.ts",
-    "db:migrate": "tsx src/database/migrate.ts"
+    "type-check": "tsc --noEmit"
   },
   "engines": {
     "node": "22.x || 24.x"

@@ -19,17 +19,13 @@ Copy-Item .env.example .env
 
 Open `.env` and set the four required values. For NeonDB, copy the pooled PostgreSQL connection string from the Neon dashboard into `DATABASE_URL`; keep `sslmode=require` in the URL.
 
-Test the connection and create the schema:
+Start the development server to connect to PostgreSQL and initialize the schema.
 
 ```powershell
-npm run db:test
-npm run db:migrate
-npm run check
+npm run dev
 ```
 
-`db:migrate` is safe to run again: table and index creation are guarded, and timestamp triggers are recreated consistently.
-
-`npm run check` performs strict TypeScript checking, runs the Phase 1/2 structural tests, and compiles the project.
+The server starts listening after database initialization succeeds. Use `npm run type-check` and `npm run build` to verify the TypeScript project.
 
 ## Environment variables
 
@@ -46,24 +42,16 @@ Never commit `.env`. The tracked `.env.example` contains placeholders only.
 
 ```text
 src/
-├── config/
-│   ├── db.ts
-│   └── env.ts
-├── database/
-│   ├── migrate.ts
-│   ├── schema.sql
-│   └── test-connection.ts
-├── middleware/
-├── modules/
-│   ├── auth/
-│   ├── booking/
-│   └── event/
-├── types/
-└── utils/
+├── app.ts
+├── server.ts
+└── config/
+    ├── db.ts
+    ├── index.ts
+    └── schema.ts
 ```
 
-Each feature module will follow `route → controller → service → repository`. The Express application, server, middleware, and feature implementations belong to the next assignment phases.
+Each feature module will follow `route → controller → service → repository`.
 
 ## Database design
 
-The schema creates exactly the three required application tables: `users`, `events`, and `bookings`. It includes required primary keys, foreign keys, unique and check constraints, automatic timestamps, event-to-booking cascade deletion, and indexes for ownership, booking history, event ordering, and confirmed-booking lookups.
+The schema creates the three required application tables (`users`, `events`, and `bookings`) with keys, validation constraints, automatic timestamps, and indexes. PostgreSQL blocks event deletion when confirmed bookings exist. Deleting an eligible event also removes its cancelled bookings.

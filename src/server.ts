@@ -1,6 +1,6 @@
 import app from "./app.js";
-import config from "./config";
-import { initDB } from "./config/db.js";
+import config from "./config/index.js";
+import { initDB, pool } from "./config/db.js";
 
 const main = async () => {
   await initDB();
@@ -9,4 +9,9 @@ const main = async () => {
   });
 };
 
-main();
+void main().catch(async (error: unknown) => {
+  const message = error instanceof Error ? error.message : "Unknown error";
+  console.error(`Could not initialize the EventHive database: ${message}`);
+  process.exitCode = 1;
+  await pool.end();
+});
