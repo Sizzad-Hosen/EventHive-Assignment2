@@ -1,6 +1,6 @@
 # EventHive API
 
-EventHive is an Express 5 and PostgreSQL backend for event management and seat-count ticket booking. It includes database initialization, authentication, and the Events API.
+EventHive is an Express 5 and PostgreSQL backend for event management and seat-count ticket booking.
 
 ## Requirements
 
@@ -54,6 +54,14 @@ Run `npm run test:auth` to check the authentication HTTP contract.
 - `DELETE /api/v1/events/:id` lets the owner delete an event with no confirmed bookings.
 
 Run `npm run test:events` with PostgreSQL configured. The tests roll back their schema and data after checking the API.
+
+## Bookings
+
+- `POST /api/v1/bookings` reserves seats for the authenticated user. Send JSON with `event_id` and `tickets_booked`. The API calculates the total price and returns the confirmed booking.
+- `GET /api/v1/bookings` lists the authenticated user's bookings newest first, including cancelled bookings and nested event details.
+- `PATCH /api/v1/bookings/:id/cancel` cancels the authenticated user's booking for an upcoming event and restores its seats. An already cancelled booking returns `409`.
+
+Run `npm run test:bookings` with PostgreSQL configured. It uses a temporary test schema to verify the API and concurrent seat changes.
 
 ## Project structure
 

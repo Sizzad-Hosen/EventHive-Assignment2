@@ -11,7 +11,8 @@
     "start": "node dist/server.js",
     "type-check": "tsc --noEmit",
     "test:auth": "node --import tsx --test tests/auth.test.mjs",
-    "test:events": "node --import tsx --test tests/events.test.mjs"
+    "test:events": "node --import tsx --test tests/events.test.mjs",
+    "test:bookings": "node --import tsx --test tests/bookings.test.mjs"
   },
   "engines": {
     "node": "22.x || 24.x"

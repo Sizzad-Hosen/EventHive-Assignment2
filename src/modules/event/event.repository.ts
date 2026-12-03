@@ -12,7 +12,7 @@ const eventColumns = eventFields.join(", ");
 const detailColumns = eventFields.map((field) => `e.${field}`).join(", ");
 
 type EventChanges = UpdateEventInput & { available_seats?: number };
-type EventOwner = Pick<EventRow, "organizer_id">;
+type LockedEvent = Pick<EventRow, "organizer_id" | "date" | "available_seats">;
 
 const updatableFields = [
   "title", "description", "category", "date", "location", "total_seats", "price",
@@ -61,28 +61,19 @@ export async function findEventDetails(id: number): Promise<EventDetails | undef
   return rows[0];
 }
 
-export async function withEventTransaction<T>(operation: (client: PoolClient) => Promise<T>): Promise<T> {
-  const client = await pool.connect();
-  let discardClient = false;
-  try {
-    await client.query("BEGIN");
-    const result = await operation(client);
-    await client.query("COMMIT");
-    return result;
-  } catch (error) {
-    await client.query("ROLLBACK").catch(() => { discardClient = true; });
-    throw error;
-  } finally {
-    client.release(discardClient);
-  }
-}
-
-export async function lockEvent(client: PoolClient, id: number): Promise<EventOwner | undefined> {
-  const { rows } = await client.query<EventOwner>(
-    "SELECT organizer_id FROM events WHERE id = $1 FOR UPDATE",
+export async function lockEvent(client: PoolClient, id: number): Promise<LockedEvent | undefined> {
+  const { rows } = await client.query<LockedEvent>(
+    "SELECT organizer_id, date, available_seats FROM events WHERE id = $1 FOR UPDATE",
     [id],
   );
   return rows[0];
+}
+
+export async function changeAvailableSeats(client: PoolClient, id: number, delta: number): Promise<void> {
+  await client.query(
+    "UPDATE events SET available_seats = available_seats + $2 WHERE id = $1",
+    [id, delta],
+  );
 }
 
 export async function countConfirmedTickets(client: PoolClient, id: number): Promise<number> {

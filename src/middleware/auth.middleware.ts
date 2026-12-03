@@ -30,7 +30,7 @@ const extractToken = (authorizationHeader: string | undefined): string | null =>
   return token;
 };
 
-export const authenticate: RequestHandler = (req, _res, next) => {
+export const auth: RequestHandler = (req, _res, next) => {
   const token = extractToken(req.headers.authorization);
 
   if (!token) {

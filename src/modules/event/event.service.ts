@@ -1,3 +1,4 @@
+import { withTransaction } from "../../config/db.js";
 import { AppError } from "../../utils/appError.js";
 import type { AuthenticatedUser } from "../auth/auth.types.js";
 import * as events from "./event.repository.js";
@@ -21,7 +22,7 @@ const getById = async (id: number) => {
 };
 
 const update = (id: number, user: AuthenticatedUser, input: UpdateEventInput) =>
-  events.withEventTransaction(async (client) => {
+  withTransaction(async (client) => {
     requireOwner(await events.lockEvent(client, id), user);
 
     if (input.total_seats === undefined) return events.updateEvent(client, id, input);
@@ -36,7 +37,7 @@ const update = (id: number, user: AuthenticatedUser, input: UpdateEventInput) =>
   });
 
 const remove = (id: number, user: AuthenticatedUser) =>
-  events.withEventTransaction(async (client) => {
+  withTransaction(async (client) => {
     requireOwner(await events.lockEvent(client, id), user);
     if (await events.hasConfirmedBookings(client, id)) {
       throw new AppError(400, "Event has confirmed bookings");
