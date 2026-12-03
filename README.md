@@ -61,7 +61,7 @@ Copy [.env.example](.env.example) to `.env` and replace all placeholder values (
 DATABASE_URL=postgresql://username:password@your-neon-host/database_name?sslmode=require
 JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRES_IN=7d
-PORT=5000
+PORT=8000
 ```
 
 | Variable | Description |
@@ -69,7 +69,7 @@ PORT=5000
 | `DATABASE_URL` | PostgreSQL connection string (keep `?sslmode=require` for hosted providers such as NeonDB) |
 | `JWT_SECRET` | Secret key used to sign and verify `HS256` JWT tokens |
 | `JWT_EXPIRES_IN` | Token expiration lifetime (defaults to `7d` if omitted) |
-| `PORT` | Port the HTTP server binds to (e.g., `5000`) |
+| `PORT` | Port the HTTP server binds to (e.g., `8000`) |
 
 ---
 
