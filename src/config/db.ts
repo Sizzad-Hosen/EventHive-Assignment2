@@ -24,7 +24,19 @@ export async function withTransaction<T>(operation: (client: PoolClient) => Prom
   }
 }
 
+let schemaReady: Promise<void> | undefined;
+
 export async function initDB(): Promise<void> {
   await withTransaction((client) => client.query(eventHiveSchema));
   console.log("EventHive database schema is ready.");
+}
+
+export function ensureDB(): Promise<void> {
+  if (!schemaReady) {
+    schemaReady = initDB().catch((error: unknown) => {
+      schemaReady = undefined;
+      throw error;
+    });
+  }
+  return schemaReady;
 }

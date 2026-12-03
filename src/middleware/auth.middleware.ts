@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
+import type {} from "../types/express.js";
 import config from "../config/index.js";
 import {
   type UserRole,

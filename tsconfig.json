@@ -10,6 +10,7 @@
     "module": "esnext",
     "target": "esnext",
     "moduleResolution": "bundler",
+    "typeRoots": ["./node_modules/@types"],
     "types": ["node"],
     // For nodejs:
     // "lib": ["esnext"],
