@@ -2,7 +2,7 @@
 
 EventHive is a modular RESTful backend for community event management and seat-count ticket booking, built with **Express 5**, **TypeScript** (strict mode), and **PostgreSQL** (`pg.Pool` with raw parameterized SQL and row-level transactions). It uses a layered `route → controller → service → repository` architecture with Zod request validation, `bcrypt` password hashing, and stateless `HS256` JWT authentication for `attendee` and `organizer` roles.
 
-- **Live Deployment URL:** `TBD` *(add your deployed Render, Railway, or Vercel URL)*
+- **Live Deployment URL:** `TBD` *(https://event-hive-rho-two.vercel.app/)*
 - **Interview Video Links:**
   - **JWT Authentication Flow:** https://drive.google.com/drive/u/0/folders/1QEs9w_6CfRxTnpE_Pfi45mCun2WPIZMF
   - **Role-Based Authorization (RBAC):** https://drive.google.com/file/d/1b-Zosx1232_UNEbMFmOBhhAMAomtGefF/view?usp=sharing
