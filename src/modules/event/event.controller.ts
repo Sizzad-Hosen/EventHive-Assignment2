@@ -7,6 +7,8 @@ import type { CreateEventInput, EventListQuery, UpdateEventInput } from "./event
 type EventParams = { id: string };
 
 const create: RequestHandler<Request["params"], unknown, CreateEventInput> = async (req, res) => {
+
+  console.log("req.user", req.user);
   const data = await eventService.create(req.body, req.user!.id);
   sendResponse(res, { statusCode: 201, success: true, message: "Event created successfully", data });
 };

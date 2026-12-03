@@ -37,7 +37,6 @@ const cancel = (id: number, attendeeId: number) =>
   withTransaction(async (client) => {
     const booking = requireOwnedBooking(await bookings.findBookingReference(client, id), attendeeId);
 
-    // Lock the event first, as creation, capacity updates and deletion do.
     const event = await lockEvent(client, booking.event_id);
     if (!event) throw new AppError(404, "Booking not found");
 
